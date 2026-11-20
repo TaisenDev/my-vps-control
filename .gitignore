@@ -1,0 +1,12 @@
+.theos/
+packages/
+artifacts/
+*.deb
+*.dSYM/
+*.xcuserstate
+.DS_Store
+.impeccable/review/
+*.pem
+*.key
+known_hosts*
+__pycache__/
