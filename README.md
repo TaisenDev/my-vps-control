@@ -1,6 +1,6 @@
 # My VPS Control
 
-Panel nativo para administrar VPS propias desde un iPad con iOS 8.4.1 y jailbreak. Objective-C, UIKit, Theos y OpenSSH. Versión 0.5.0.
+Panel nativo para administrar VPS propias desde un iPad con iOS 8.4.1 y jailbreak. Objective-C, UIKit, Theos y OpenSSH. Versión 0.5.1.
 
 ## Uso
 
@@ -45,3 +45,7 @@ El script prepara la compilación en el directorio de caché de WSL y copia el `
 | `app/Features` | Servidores, alertas, resumen, acciones, perfiles y ajustes. |
 
 Autoría de TaisenDev.
+
+## Releases
+
+Consulta el [flujo de preparación y publicación](RELEASING.md) y el [historial de cambios](CHANGELOG.md).

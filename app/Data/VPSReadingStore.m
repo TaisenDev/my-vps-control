@@ -83,8 +83,8 @@ NSString * const VPSReadingStoreDidChangeNotification = @"VPSReadingStoreDidChan
     [[VPSSSHClient sharedClient] connectServer:server completion:^(NSDictionary *metrics, NSError *error) {
         if (self.requests[identifier] == request) [self.requests removeObjectForKey:identifier];
         if (self.generation == generation && [self isCurrentProfile:server]) {
-            if (metrics) {
-                [self recordMetrics:metrics forServer:server generation:generation];
+            if (metrics && [self storeMetrics:metrics forServer:server]) {
+                [self saveReadings];
             } else if (error) {
                 self.failures[identifier] = @{@"identity":request[@"identity"], @"error":error};
             }
@@ -100,13 +100,18 @@ NSString * const VPSReadingStoreDidChangeNotification = @"VPSReadingStoreDidChan
 }
 
 - (void)recordMetrics:(NSDictionary *)metrics forServer:(NSDictionary *)server generation:(NSUInteger)generation {
-    if (self.generation != generation || ![metrics[@"checkedAt"] isKindOfClass:[NSDate class]] || ![self isCurrentProfile:server]) return;
+    if (self.generation != generation || ![self isCurrentProfile:server] || ![self storeMetrics:metrics forServer:server]) return;
+    [self saveReadings];
+    [self publishChange];
+}
+
+- (BOOL)storeMetrics:(NSDictionary *)metrics forServer:(NSDictionary *)server {
+    if (![metrics[@"checkedAt"] isKindOfClass:[NSDate class]]) return NO;
     NSMutableDictionary *snapshot = [metrics mutableCopy];
     [snapshot removeObjectForKey:@"actionResult"];
     self.readings[server[@"id"]] = @{@"identity":VPSProfileConnectionIdentity(server), @"metrics":snapshot};
     [self.failures removeObjectForKey:server[@"id"]];
-    [self saveReadings];
-    [self publishChange];
+    return YES;
 }
 
 - (void)clearReadings {

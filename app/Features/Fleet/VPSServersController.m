@@ -179,7 +179,7 @@
     while (self.refreshIndex < queue.count) {
         NSDictionary *profile = [[VPSStore sharedStore] serverWithID:queue[self.refreshIndex++]];
         if (!VPSProfileHasHostPin(profile) || !VPSProfileString(profile[@"keyID"]).length) continue;
-        [self reload:nil];
+        if ([[VPSReadingStore sharedStore] isRefreshingServer:profile]) [self reload:nil];
         __weak typeof(self) weakSelf = self;
         [[VPSReadingStore sharedStore] refreshServer:profile force:YES completion:^(NSDictionary *metrics, NSError *error) {
             [weakSelf queryNextServerInQueue:queue];

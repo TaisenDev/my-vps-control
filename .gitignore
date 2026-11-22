@@ -10,3 +10,15 @@ artifacts/
 *.key
 known_hosts*
 __pycache__/
+/dist/
+.env
+.env.*
+!.env.example
+*.p12
+*.mobileprovision
+*.sqlite
+*.sqlite3
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*

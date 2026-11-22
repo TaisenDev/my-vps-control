@@ -1,6 +1,6 @@
 Package: com.taisendev.myvpscontrol
 Name: VPS Control
-Version: 0.5.0
+Version: 0.5.1
 Architecture: iphoneos-arm
 Description: Panel nativo para administrar perfiles de servidores VPS.
 Maintainer: TaisenDev
