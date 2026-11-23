@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.5.2
+
+- Nuevo icono de bastidor de servidores y guía visual de uso en el README.
+
 ## v0.5.1
 
 - Cada consulta correcta publica el resultado una sola vez. El panel evita una reconstrucción redundante antes de iniciar una consulta en la lista de servidores.

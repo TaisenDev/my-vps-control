@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+<title id="title">My VPS Control · bastidor de servidores</title>
+<defs><clipPath id="tile"><rect width="256" height="256" rx="52.15"/></clipPath></defs>
+<g clip-path="url(#tile)">
+<path fill="#0D161B" d="M0 0h256v256H0z"/>
+<path fill="#77E0CF" fill-rule="evenodd" d="M55 54h146a16 16 0 0 1 16 16v33a16 16 0 0 1-16 16H55a16 16 0 0 1-16-16V70a16 16 0 0 1 16-16Zm9 23h60v19H64V77Zm112 0a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM55 137h146a16 16 0 0 1 16 16v33a16 16 0 0 1-16 16H55a16 16 0 0 1-16-16v-33a16 16 0 0 1 16-16Zm9 23h60v19H64v-19Zm112 0a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z"/>
+<circle cx="176" cy="87" r="5" fill="#EFF7F7"/>
+<circle cx="176" cy="170" r="5" fill="#EFF7F7"/>
+</g>
+</svg>

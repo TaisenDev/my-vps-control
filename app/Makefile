@@ -19,6 +19,6 @@ MyVPSControl_CFLAGS = -fobjc-arc -Wno-deprecated-declarations \
 	-IApp -IDomain -IData -IInfrastructure/SSH -IDesign \
 	-IFeatures/Fleet -IFeatures/Alerts -IFeatures/Settings -IFeatures/Profiles -IFeatures/Server
 MyVPSControl_CODESIGN_FLAGS = -SMyVPSControl.entitlements
-MyVPSControl_RESOURCE_FILES = Info.plist Icon-72.png Icon-72@2x.png
+MyVPSControl_RESOURCE_FILES = Info.plist Icon-72.png Icon-72@2x.png Icon-76.png Icon-76@2x.png
 MyVPSControl_BUNDLE_IDENTIFIER = com.taisendev.myvpscontrol
 include $(THEOS_MAKE_PATH)/application.mk
