@@ -18,6 +18,6 @@ El Llavero de iOS protege las llaves. La app guarda la última lectura para que 
 
 Con Theos y el SDK iOS 16.5 preparado para ARMv7, ejecuta `bash app/build.sh`. El paquete queda en `app/artifacts/`. El iPad necesita OpenSSH.
 
-[Guía de conexión y seguridad](docs/guia.md) · [Releases](RELEASING.md) · [Cambios](CHANGELOG.md)
+[Guía de conexión y seguridad](docs/guia.md) · [Versiones y cambios](https://github.com/TaisenDev/my-vps-control/releases)
 
 Creado por [TaisenDev](https://github.com/TaisenDev).

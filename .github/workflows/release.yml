@@ -15,6 +15,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    env:
+      RELEASE_TAG: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,12 +30,25 @@ jobs:
         run: |
           bash app/build.sh
           bash tools/release.sh prepare
-          bash tools/release.sh verify "dist/$GITHUB_REF_NAME"
-      - name: Publish release assets
+          bash tools/release.sh verify "dist/$RELEASE_TAG"
+      - name: Generate changelog from commits
+        shell: bash
+        run: |
+          git fetch --force --tags origin
+          previous_tag="$(git tag --merged "$RELEASE_TAG" --sort=-version:refname | grep -Fvx "$RELEASE_TAG" | head -n 1 || true)"
+          {
+            printf '## Cambios de %s\n\n' "$RELEASE_TAG"
+            if [[ -n "$previous_tag" ]]; then
+              git log --no-merges --format='- %s (`%h`)' "$previous_tag..$RELEASE_TAG"
+            else
+              git log --no-merges --format='- %s (`%h`)' "$RELEASE_TAG"
+            fi
+          } > "$RUNNER_TEMP/release-notes.md"
+      - name: Publish release package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "dist/$GITHUB_REF_NAME"/* \
+          gh release create "$RELEASE_TAG" "dist/$RELEASE_TAG"/*.deb \
             --verify-tag \
-            --title "My VPS Control $GITHUB_REF_NAME" \
-            --generate-notes
+            --title "My VPS Control $RELEASE_TAG" \
+            --notes-file "$RUNNER_TEMP/release-notes.md"
