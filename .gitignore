@@ -5,7 +5,6 @@ artifacts/
 *.dSYM/
 *.xcuserstate
 .DS_Store
-.impeccable/review/
 *.pem
 *.key
 known_hosts*
