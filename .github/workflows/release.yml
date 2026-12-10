@@ -1,0 +1,39 @@
+name: Build iOS release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: Randomblock1/theos-action@184d67154adbc25eb9b11694b9a51fdb55dee51d
+        with:
+          theos-dir: /home/runner/theos
+      - name: Build and verify the package
+        env:
+          THEOS: /home/runner/theos
+        run: |
+          bash app/build.sh
+          bash tools/release.sh prepare
+          bash tools/release.sh verify "dist/$GITHUB_REF_NAME"
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "dist/$GITHUB_REF_NAME"/* \
+            --verify-tag \
+            --title "My VPS Control $GITHUB_REF_NAME" \
+            --generate-notes
